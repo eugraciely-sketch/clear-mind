@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clear Mind Pro</title>
+
+<style>
+:root{
+  --blue:#2d6cdf;
+  --blue2:#5aa7ff;
+  --soft:#eaf3ff;
+  --card:#ffffff;
+  --text:#102a43; 
+  --muted:#627d98;
+  --shadow:0 10px 25px rgba(0,0,0,0.08);
+  --radius:16px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial;}
+
+body{
+  background:var(--soft);
+  color:var(--text);
+  transition:.3s;
+}
+
+header{
+  background:linear-gradient(135deg,var(--blue),var(--blue2));
+  color:white;
+  padding:18px;
+  text-align:center;
+  box-shadow:var(--shadow);
+}
+
+.container{max-width:900px;margin:auto;padding:15px;}
+.layout{display:flex;gap:15px;}
+.main{flex:1;}
+
+.card{
+  background:var(--card);
+  padding:16px;
+  border-radius:var(--radius);
+  margin-top:15px;
+  box-shadow:var(--shadow);
+}
+
+input,textarea,button{
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  border-radius:10px;
+  border:1px solid #dbe6f5;
+}
+
+button{
+  background:linear-gradient(135deg,var(--blue),var(--blue2));
+  color:white;
+  border:none;
+  font-weight:bold;
+}
+
+.hidden{display:none;}
+.small{font-size:12px;color:var(--muted);}
+
+.badge{
+  padding:8px;
+  border-radius:10px;
+  display:inline-block;
+  margin-top:10px;
+  background:#eef6ff;
+}
+
+/* BREATH */
+.breath{
+  width:120px;height:120px;
+  margin:auto;
+  border-radius:50%;
+  background:radial-gradient(circle,#7bb6ff,#2d6cdf);
+  animation:breath 6s infinite;
+}
+
+@keyframes breath{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.4);}
+  100%{transform:scale(1);}
+}
+
+@media(max-width:800px){
+  .layout{flex-direction:column;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login" class="container">
+  <div class="card">
+ <div style="display:flex;align-items:center;justify-content:center;gap:10px;">
+  <img src="clearmind.png.jpeg"logo" style="width:40px;height:40px;border-radius:10px;">
+  <h2>Clear Mind Pro</h2>
+</div>
+    <input id="user" placeholder="Seu nome">
+    <input id="pass" type="password" placeholder="Senha">
+    <button onclick="enter()">Entrar</button>
+  </div>
+</div>
+<!-- APP -->
+<div id="app" class="hidden">
+<header>
+  <div style="
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+  ">
+
+    <img 
+      src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png"
+      alt="logo Clear Mind"
+      style="
+        width:48px;
+        height:48px;
+        border-radius:12px;
+        box-shadow:0 4px 10px rgba(0,0,0,0.2);
+      "
+    >
+
+    <div style="text-align:left;">
+      <h2 style="margin:0;">Clear Mind Pro</h2>
+      <p style="margin:0;font-size:12px;opacity:0.9;">
+        💙 cuidado emocional diário
+      </p>
+    </div>
+
+  </div>
+</header>
+
+<div class="container layout">
+
+<div class="main">
+  <div class="card">
+<h3>📔 Diário emocional</h3>
+
+<textarea id="diarioTexto" placeholder="Como você está se sentindo hoje?"></textarea>
+
+<button onclick="salvarDiario()">Salvar entrada</button>
+
+<div id="diarioLista" style="margin-top:15px;"></div>
+</div>
+  <div class="card">
+<h3>🧠 Frases Reguladoras Internas</h3>
+
+<div class="badge">💙 Use quando estiver ansioso(a), cansado(a) ou sobrecarregado(a)</div>
+
+<div id="phraseBox" style="margin-top:15px;font-size:16px;line-height:1.5;"></div>
+
+<button onclick="newPhrase()">Gerar frase reguladora</button>
+</div>
+<div class="card">
+<h3>🧘 Alongamento Anti-Tensão</h3>
+
+<div class="badge">💙 Soltar ombros e pescoço ajuda a reduzir estresse imediato</div>
+
+<p class="small" style="margin-top:10px;">
+A gente acumula MUITA tensão aqui.
+</p>
+
+<ul style="margin-top:10px;">
+  <li>Incline a cabeça para o lado (orelha em direção ao ombro)</li>
+  <li>Segure por 20 segundos</li>
+  <li>Troque o lado</li>
+  <li>Depois gire os ombros: 10x para trás e 10x para frente</li>
+</ul>
+
+<button onclick="startStretch()">Iniciar alongamento guiado</button>
+
+<div id="stretchGuide"></div>
+</div>
+<!-- ANÁLISE EMOCIONAL -->
+<div class="card">
+<h3>🧠 Análise emocional</h3>
+
+<label>Exaustão</label>
+<input type="range" id="exaustao" min="0" max="10">
+
+<label>Ansiedade</label>
+<input type="range" id="ansiedade" min="0" max="10">
+
+<label>Energia</label>
+<input type="range" id="energia" min="0" max="10">
+
+<button onclick="analisar()">Analisar estado</button>
+
+<div id="resultado"></div>
+</div>
+
+<!-- PERFIL -->
+<div class="card">
+<h3>📊 Perfil emocional</h3>
+<div id="perfil"></div>
+</div>
+
+<!-- BURNOUT DETECTOR -->
+<div class="card">
+<h3>🔥 Detector de Burnout</h3>
+
+<label>😴 Sono</label>
+<input type="range" id="sono" min="0" max="10">
+
+<label>📚 Sobrecarga</label>
+<input type="range" id="tarefas" min="0" max="10">
+
+<label>🧠 Cansaço mental</label>
+<input type="range" id="mental" min="0" max="10">
+
+<button onclick="burnoutCheck()">Analisar Burnout</button>
+
+<div id="burnoutResult"></div>
+</div>
+
+<!-- GUIA BURNOUT -->
+<div class="card">
+<h3>🧠 Guia Burnout</h3>
+
+<div class="badge">⚡ Burnout não é fraqueza</div>
+
+<ul>
+  <li>Fadiga constante</li>
+  <li>Falta de motivação</li>
+  <li>Irritação frequente</li>
+  <li>Dificuldade de foco</li>
+</ul>
+
+<p class="small">💙 O que ajuda:</p>
+<ul>
+  <li>Pausas curtas</li>
+  <li>Reduzir multitarefas</li>
+  <li>Descanso real</li>
+</ul>
+</div>
+
+<!-- CHECK-IN -->
+<div class="card">
+<h3>💙 Check-in emocional</h3>
+
+<button onclick="mood('calmo')">😌 Calmo</button>
+<button onclick="mood('ansioso')">😟 Ansioso</button>
+<button onclick="mood('cansado')">😴 Cansado</button>
+<button onclick="mood('triste')">💔 Triste</button>
+
+<div id="moodBox"></div>
+</div>
+
+<!-- RESPIRAÇÃO -->
+<div class="card">
+<h3>🌬️ Respiração</h3>
+<div class="breath"></div>
+</div>
+
+</div>
+
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const API_URL = "https://SEU-SERVIDOR.com/logs";
+function enviarParaAdmin(tipo, dados){
+
+  const log = {
+    usuario,
+    tipo,
+    dados,
+    data: new Date().toLocaleString()
+  };
+
+  let logs = JSON.parse(localStorage.getItem("logs") || "[]");
+
+  logs.push(log);
+
+  localStorage.setItem("logs", JSON.stringify(logs));
+
+  console.log("LOG SALVO:", log);
+  console.log("TOTAL LOGS:", logs.length);
+}
+
+/* ANÁLISE EMOCIONAL */
+function analisar(){
+
+  let e = +exaustao.value;
+  let a = +ansiedade.value;
+  let en = +energia.value;
+
+  let score = (e + a) - en;
+
+  let msg="";
+
+  if(score<=5) msg="🟢 Estável";
+  else if(score<=12) msg="🟡 Atenção ao ritmo";
+  else msg="🔴 Sobrecarga emocional";
+
+  resultado.innerHTML = `<div class='badge'>${msg}</div>`;
+
+  gerarPerfil(score);
+
+  enviarParaAdmin("analise", {
+    exaustao:e,
+    ansiedade:a,
+    energia:en,
+    score
+  });
+}
+
+/* PERFIL */
+function gerarPerfil(score){
+
+  let perfil = score<=5 ? "🌿 Equilibrado"
+            : score<=12 ? "⚡ Estresse moderado"
+            : "🔥 Risco de burnout";
+
+  document.getElementById("perfil").innerHTML =
+  `<div class='badge'>${perfil}</div>`;
+}
+
+/* BURNOUT */
+function burnoutCheck(){
+
+  let s = +sono.value;
+  let t = +tarefas.value;
+  let m = +mental.value;
+
+  let score = s + t + m;
+
+  let msg="";
+  let dica="";
+
+  if(score<=7){
+    msg="🟢 Baixo risco";
+    dica="Você está bem 💙";
+  }
+  else if(score<=15){
+    msg="🟡 Atenção";
+    dica="Seu corpo pede pausas 🌿";
+  }
+  else{
+    msg="🔴 ALERTA";
+    dica="Desacelere urgentemente 🫶";
+  }
+
+  burnoutResult.innerHTML = `
+    <div class='badge'>${msg}</div>
+    <p class='small'>${dica}</p>
+  `;
+
+  enviarParaAdmin("burnout", {
+    sono:s,
+    tarefas:t,
+    mental:m,
+    score
+  });
+}
+
+/* MOOD */
+function mood(m){
+
+  const map={
+    calmo:"Equilíbrio 💙",
+    ansioso:"Respira 🌿",
+    cansado:"Pausa 🫶",
+    triste:"Você não está sozinho 💛"
+  };
+
+  moodBox.innerHTML = `<div class='badge'>${map[m]}</div>`;
+
+  enviarParaAdmin("mood", m);
+}
+function startStretch(){
+
+  let steps = [
+    "Incline a cabeça para a direita",
+    "Segure o alongamento",
+    "Troque para o lado esquerdo",
+    "Segure o alongamento",
+    "Gire os ombros para trás (10x)",
+    "Gire os ombros para frente (10x)",
+    "Respire fundo... relaxando o corpo"
+  ];
+
+  let times = [20, 20, 20, 20, 10, 10, 15];
+
+  let i = 0;
+  let timeLeft = times[i];
+
+  stretchGuide.innerHTML = "";
+
+  let box = document.createElement("div");
+  box.className = "badge";
+  box.style.fontSize = "18px";
+  box.style.textAlign = "center";
+  stretchGuide.appendChild(box);
+
+  function update(){
+    box.innerHTML = `
+      <div style="font-size:16px;margin-bottom:8px;">🧘 ${steps[i]}</div>
+      <div style="font-size:28px;font-weight:bold;">${timeLeft}s</div>
+    `;
+  }
+
+  update();
+
+  let timer = setInterval(()=>{
+
+    timeLeft--;
+
+    if(timeLeft <= 0){
+      i++;
+
+      if(i >= steps.length){
+        clearInterval(timer);
+
+        box.innerHTML = `
+          <div style="font-size:18px;">✨ Alongamento finalizado</div>
+          <div class="small">Seu corpo está mais leve 💙</div>
+        `;
+        return;
+      }
+
+      timeLeft = times[i];
+    }
+
+    update();
+
+  }, 1000);
+}
+const phrases = [
+"Eu não preciso resolver tudo agora.",
+"Meu corpo está fazendo o melhor que pode.",
+"Eu posso ir devagar sem culpa.",
+"Isso é só um momento, vai passar.",
+"Eu estou seguro(a) agora.",
+"Eu posso respirar antes de agir.",
+"Nem tudo precisa ser perfeito.",
+"Eu posso pausar sem me perder.",
+"Eu não sou meus pensamentos.",
+"Eu posso me acolher nesse momento.",
+"Um passo de cada vez já é suficiente.",
+"Eu mereço descanso sem culpa."
+];
+
+function newPhrase(){
+
+  let p = phrases[Math.floor(Math.random() * phrases.length)];
+
+  phraseBox.innerHTML = `
+    <div class="badge" style="font-size:18px;padding:14px;">
+      💙 ${p}
+    </div>
+    <div class="small" style="margin-top:10px;">
+      Respira fundo enquanto lê isso 🌿
+    </div>
+  `;
+}
+function salvarDiario(){
+
+  const texto = document.getElementById("diarioTexto").value;
+
+  if(!texto.trim()){
+    alert("Escreve algo primeiro 💙");
+    return;
+  }
+
+  let dados = JSON.parse(localStorage.getItem("diario") || "[]");
+
+  const entry = {
+    texto,
+    data: new Date().toLocaleString()
+  };
+
+  dados.unshift(entry);
+
+  localStorage.setItem("diario", JSON.stringify(dados));
+
+  mostrarDiario();
+
+  enviarParaAdmin("diario", entry);
+}
+
+function mostrarDiario(){
+
+  let dados = JSON.parse(localStorage.getItem("diario") || "[]");
+
+  let html = "";
+
+  dados.forEach(item => {
+    html += `
+      <div class="badge" style="margin-top:10px;display:block;">
+        <div style="font-size:12px;color:#627d98;">${item.data}</div>
+        <div>${item.texto}</div>
+      </div>
+    `;
+  });
+
+  document.getElementById("diarioLista").innerHTML = html;
+}
+
+/* carregar ao abrir */
+document.addEventListener("DOMContentLoaded", mostrarDiario);
+let usuario = "";
+
+function enter(){
+
+  const nome = document.getElementById("user").value.trim();
+  const senha = document.getElementById("pass").value.trim();
+
+  if(nome.length < 2){
+    alert("Digite seu nome");
+    return;
+  }
+
+  if(senha.length < 1){
+    alert("Digite a senha");
+    return;
+  }
+
+  usuario = nome;
+
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+}
+</script>
+<footer style="
+  margin-top:30px;
+  padding:20px;
+  text-align:center;
+  background:linear-gradient(135deg,#2d6cdf,#5aa7ff);
+  color:white;
+  border-radius:20px 20px 0 0;
+  box-shadow:0 -5px 20px rgba(0,0,0,0.1);
+">
+
+  <div style="font-size:12px;opacity:0.85;margin-bottom:10px;">
+    Clear Mind Pro 💙
+  </div>
+
+  <button onclick="window.location.href='tel:188'" style="
+    width:100%;
+    max-width:300px;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    background:#ff4d4d;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+  ">
+    🚨 Emergência emocional – CVV 188
+  </button>
+
+  <p style="font-size:12px;margin-top:10px;opacity:0.9;">
+    Atendimento gratuito e 24h • Apoio emocional sigiloso
+  </p>
+
+</footer>
+</body>
+</html>
+</html> 
